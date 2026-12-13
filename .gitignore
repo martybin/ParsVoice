@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+
+# Training artifacts and local data. Do not commit these.
+datasets/raw/
+datasets/processed/
+checkpoints/
+outputs/
+experiments/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.parquet
+*.arrow
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
