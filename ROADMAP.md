@@ -5,8 +5,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | Phase | Name | Status |
 | --- | --- | --- |
 | 00 | Project initialization | Approved |
-| 01 | Digital audio processing | Implemented, awaiting approval |
-| 02 | Persian and English text processing | Not started |
+| 01 | Digital audio processing | Approved |
+| 02 | Persian and English text processing | Implemented, awaiting approval |
 | 03 | Dataset engineering | Not started |
 | 04 | Mini TTS | Not started |
 | 05 | Mini Tacotron 2 | Not started |
@@ -45,6 +45,16 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Reconstruct a magnitude spectrogram with Griffin-Lim and write a playable WAV.
 - Save waveform and spectrogram figures.
 - Document the window, padding, mel, logarithm, and normalization choices in `docs/audio.md`.
+
+## Phase 02 scope
+
+- Normalize Persian and English text while keeping the original string.
+- Cover digits, numbers, currency, Jalali dates, clock times, abbreviations, contractions, and an optional colloquial map.
+- Add a bilingual character tokenizer with a CTC blank that is not the pad token.
+- Add a Persian grapheme tokenizer with PAD, BOS, EOS, and UNK.
+- Add a SentencePiece BPE trainer with the Brain special tokens.
+- Record 4096, 8192, and 16384 as planned vocabulary sizes without fitting them on an approved corpus.
+- Document why the three tokenizers differ in `docs/text.md`.
 
 ## Rules that apply to every later phase
 
