@@ -120,7 +120,7 @@ Audio, text, model, dataset, and training packages were not created.
 
 ## Phase 01 — Digital audio processing
 
-Status: implemented and tested on 2026-12-13. Waiting for approval before phase 02.
+Status: implemented, tested, and approved when phase 02 was started.
 
 No model has been trained. No dataset has been downloaded. The audio code was exercised on synthetic tones.
 
@@ -166,3 +166,45 @@ A 7000 Hz tone of 11025 samples at 22050 Hz, resampled to 8000 Hz, produced 4000
 - Uncentered STFT at the STT hop is not a reconstruction setting. PyTorch's inverse rejects that window envelope.
 - FFmpeg is still absent, so formats other than WAV are not loaded.
 - No real speech corpus has been passed through this front end.
+
+## Phase 02 — Persian and English text processing
+
+Status: implemented and tested on 2026-12-13. Waiting for approval before phase 03.
+
+No language model was trained. No dataset was downloaded. The Brain vocabulary targets were not fitted on an approved corpus.
+
+### Dependency added
+
+SentencePiece 0.2.3 was installed. A following import still reported `torch 2.15.0+cu132`.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest
+```
+
+Ruff on `src` and `tests` reported `All checks passed!`. The full pytest run reported `83 passed in 1.91s`.
+
+### Vocabulary-size attempts on the fixture
+
+`fit_vocabulary_sizes` was run on the unit-test fixture, not on Wikipedia or any approved corpus. SentencePiece rejected every planned size:
+
+| Requested size | Fitted | Trainer message |
+| --- | --- | --- |
+| 4096 | no | `Vocabulary size too high (4096). Please set it to a value <= 235.` |
+| 8192 | no | `Vocabulary size too high (8192). Please set it to a value <= 235.` |
+| 16384 | no | `Vocabulary size too high (16384). Please set it to a value <= 235.` |
+
+The limit 235 is the fixture's maximum piece count. It is not a measurement of Persian.
+
+A separate fixture model with `vocab_size=80` and `hard_vocab_limit=False` did fit. Its metadata says `approved_training_corpus: false`. Round-trip, special-token, and unknown-character checks on that model passed inside the 83 tests.
+
+### Known limits
+
+- Jalali date reading does not validate the real calendar and does not convert Gregorian dates.
+- `it's` is always expanded to `it is`.
+- The colloquial map has six entries and is off unless requested.
+- Grapheme-to-phoneme is not implemented.
+- The 8192-piece Brain tokenizer does not exist yet.
+- Character decoding does not apply CTC collapse.
