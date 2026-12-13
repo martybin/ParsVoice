@@ -1,0 +1,18 @@
+# ParsVoice STT front end.
+# At 16 kHz the window is 25 ms and the hop is 10 ms.
+# Conventions shared with the TTS file are defined in docs/audio.md.
+sample_rate: 16000
+n_fft: 400
+win_length: 400
+hop_length: 160
+n_mels: 80
+channels: 1
+f_min: 0
+f_max: null
+window: hann
+periodic_window: true
+center: true
+pad_mode: reflect
+power: 2.0
+mel_scale: slaney
+log_eps: 1.0e-5
