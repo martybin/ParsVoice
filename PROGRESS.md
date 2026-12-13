@@ -2,7 +2,7 @@
 
 ## Phase 00 — Project initialization
 
-Status: implemented and tested on 2026-12-13. Waiting for approval before phase 01.
+Status: implemented, tested, and approved when phase 01 was started.
 
 No model has been trained. No dataset has been downloaded.
 
@@ -117,3 +117,52 @@ Audio, text, model, dataset, and training packages were not created.
 - Float32 GEMM on this GPU may use TensorFloat-32. The probe checks finite values, not bitwise equality with a CPU reference.
 - Dataset pages were read on 2026-12-13. No archive was downloaded, so upstream sizes were not verified locally.
 - The code license is still MIT.
+
+## Phase 01 — Digital audio processing
+
+Status: implemented and tested on 2026-12-13. Waiting for approval before phase 02.
+
+No model has been trained. No dataset has been downloaded. The audio code was exercised on synthetic tones.
+
+### Dependencies added
+
+`uv add` installed these packages into `.venv`. A following import still reported `torch 2.15.0+cu132` and CUDA `13.2`.
+
+| Package | Installed version |
+| --- | --- |
+| scipy | 1.18.1 |
+| soundfile | 0.14.0 |
+| matplotlib | 3.11.2 |
+| pyyaml | 6.0.4 |
+
+`libsndfile.so.1` was already on the system. FFmpeg is still absent. WAV read and write go through SoundFile.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest
+```
+
+Ruff reported `All checks passed!`. Pytest reported `41 passed in 1.90s`. That run includes the phase 00 tests.
+
+### Measured reconstruction
+
+A one-second cosine was analyzed and overlap-added with the shipped configs:
+
+| Config | STFT shape | Max absolute error | RMS error |
+| --- | --- | --- | --- |
+| STT, 440 Hz | `(201, 101)` | `2.980232238769531e-07` | `8.041317300921946e-08` |
+| TTS, 220 Hz | `(513, 87)` | `3.5762786865234375e-07` | `8.091954839528626e-08` |
+
+Griffin-Lim, 32 iterations, TTS config, 220 Hz tone at amplitude 0.5, seed 0: the dominant-frequency helper returned `220.0` Hz. The peak absolute sample of the estimate was `0.5760387182235718`. The WAV written from that estimate reloaded at 22050 Hz.
+
+A 7000 Hz tone of 11025 samples at 22050 Hz, resampled to 8000 Hz, produced 4000 samples. The RMS of the resampled signal divided by the RMS of the original was `0.004500862210988998`.
+
+### Known limits
+
+- Log-mel values are natural logs of power, not decibels, and they are not normalized per utterance.
+- Griffin-Lim can match the frequency of a sine and still differ in phase and gain. It is not a speech vocoder and no listening claim is made beyond a playable WAV file.
+- Uncentered STFT at the STT hop is not a reconstruction setting. PyTorch's inverse rejects that window envelope.
+- FFmpeg is still absent, so formats other than WAV are not loaded.
+- No real speech corpus has been passed through this front end.
