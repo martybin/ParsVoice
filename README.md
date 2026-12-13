@@ -1,1 +1,63 @@
 # ParsVoice
+
+Persian-English conversational speech AI, implemented and trained from scratch with Python and PyTorch.
+
+Version 0.0.1 contains the project skeleton and an environment diagnostic. Speech recognition, the language model, speech synthesis, and the conversation loop are not implemented yet.
+
+## Status
+
+| Area | State |
+| --- | --- |
+| Package layout and `python -m parsvoice doctor` | Implemented in phase 00 |
+| Audio processing, STT, Brain, TTS | Not started |
+| Trained weights | None |
+| Datasets downloaded | None |
+
+Measured results belong in [PROGRESS.md](PROGRESS.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
+
+## Target system
+
+The finished V1 system is intended to run offline on a consumer NVIDIA GPU and to:
+
+- recognize simple Persian and English speech with a model trained for this project
+- generate short Persian replies and simple English-to-Persian translations with a small language model trained from random initialization
+- synthesize Persian speech with models trained for this project
+
+External pretrained models may later be used only as labeled baselines. They must not silently replace ParsVoice weights.
+
+## Development environment
+
+Phase 00 was set up for:
+
+- Ubuntu Linux
+- Python 3.14
+- PyTorch 2.15 from the CUDA 13.2 wheel index
+- an 8 GB NVIDIA laptop GPU
+
+Do not replace the system NVIDIA driver, the system CUDA installation, or PyTorch environments that belong to other projects. This repository uses its own `.venv`.
+
+Torch is pinned to the CUDA 13.2 index in `pyproject.toml`:
+
+```text
+https://download.pytorch.org/whl/cu132
+```
+
+Installing `torch` from the default PyPI index can select a different build. Use the commands below.
+
+## Installation
+
+```bash
+uv venv --python 3.14 .venv
+source .venv/bin/activate
+uv sync --extra dev
+python -m parsvoice doctor
+python -m pytest
+```
+
+The console script `parsvoice doctor` calls the same diagnostic.
+
+## License
+
+The repository currently contains the MIT License. Apache-2.0 has been proposed and has not been adopted. Do not relicense the project without maintainer approval.
+
+Dataset licenses are separate from the source-code license. See [DATASETS.md](DATASETS.md).
