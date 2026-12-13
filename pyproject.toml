@@ -23,6 +23,7 @@ dependencies = [
     "numpy>=2.1",
     "pyyaml>=6.0.4",
     "scipy>=1.17.1",
+    "sentencepiece>=0.2.3",
     "soundfile>=0.14.0",
     # CUDA 13.2 wheel. Resolved from the explicit index in [tool.uv.sources].
     "torch>=2.15.0,<2.16",
