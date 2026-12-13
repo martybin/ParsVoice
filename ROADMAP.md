@@ -4,8 +4,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 
 | Phase | Name | Status |
 | --- | --- | --- |
-| 00 | Project initialization | Implemented, awaiting approval |
-| 01 | Digital audio processing | Not started |
+| 00 | Project initialization | Approved |
+| 01 | Digital audio processing | Implemented, awaiting approval |
 | 02 | Persian and English text processing | Not started |
 | 03 | Dataset engineering | Not started |
 | 04 | Mini TTS | Not started |
@@ -34,6 +34,17 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Add the minimum importable package.
 - Add `python -m parsvoice doctor`.
 - Record dataset license findings without downloading data.
+
+## Phase 01 scope
+
+- Separate STT and TTS audio configurations.
+- Load and save mono WAV, quantize 16-bit PCM, normalize peaks, and resample.
+- Compare an educational DFT with the FFT, including aliasing and Nyquist tones.
+- Implement a periodic Hann STFT and overlap-add inverse.
+- Implement Slaney and HTK mel scales, with Slaney log-mel features as the project default.
+- Reconstruct a magnitude spectrogram with Griffin-Lim and write a playable WAV.
+- Save waveform and spectrogram figures.
+- Document the window, padding, mel, logarithm, and normalization choices in `docs/audio.md`.
 
 ## Rules that apply to every later phase
 
