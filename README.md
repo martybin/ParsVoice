@@ -2,18 +2,19 @@
 
 Persian-English conversational speech AI, implemented and trained from scratch with Python and PyTorch.
 
-Version 0.0.1 contains the project skeleton and an environment diagnostic. Speech recognition, the language model, speech synthesis, and the conversation loop are not implemented yet.
+Version 0.0.1 contains the project skeleton, an environment diagnostic, and the audio front end. Speech recognition, the language model, and neural speech synthesis are not implemented yet.
 
 ## Status
 
 | Area | State |
 | --- | --- |
 | Package layout and `python -m parsvoice doctor` | Implemented in phase 00 |
-| Audio processing, STT, Brain, TTS | Not started |
+| Waveforms, STFT, log-mel, Griffin-Lim | Implemented in phase 01 |
+| STT, Brain, and neural TTS models | Not started |
 | Trained weights | None |
 | Datasets downloaded | None |
 
-Measured results belong in [PROGRESS.md](PROGRESS.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
+Measured results belong in [PROGRESS.md](PROGRESS.md). Audio conventions belong in [docs/audio.md](docs/audio.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
 
 ## Target system
 
