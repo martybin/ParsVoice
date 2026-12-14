@@ -169,7 +169,7 @@ A 7000 Hz tone of 11025 samples at 22050 Hz, resampled to 8000 Hz, produced 4000
 
 ## Phase 02 — Persian and English text processing
 
-Status: implemented and tested on 2026-12-13. Waiting for approval before phase 03.
+Status: implemented, tested, and approved when phase 03 was started.
 
 No language model was trained. No dataset was downloaded. The Brain vocabulary targets were not fitted on an approved corpus.
 
@@ -208,3 +208,33 @@ A separate fixture model with `vocab_size=80` and `hard_vocab_limit=False` did f
 - Grapheme-to-phoneme is not implemented.
 - The 8192-piece Brain tokenizer does not exist yet.
 - Character decoding does not apply CTC collapse.
+
+## Phase 03 — Dataset engineering
+
+Status: implemented and tested on 2026-12-14. Waiting for approval before phase 04.
+
+No upstream dataset was downloaded. No model was trained. The hour and token budgets in the project plan are still empty.
+
+### Dependency added
+
+PyArrow 26.0.1 was installed. A following import still reported `torch 2.15.0+cu132` and CUDA `13.2`.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest
+```
+
+Ruff reported `All checks passed!`. Pytest reported `95 passed in 2.57s`.
+
+### Fixture measurement
+
+The preparation test kept two synthetic 0.5 second tones. `summarize` reported `count` 2, `speaker_count` 2, and `total_duration_seconds` 1.0. A duplicate transcript was dropped. A 0.05 second file, a clipped file, and a `cc-by-nc-sa` row were rejected. A local HTTP server resumed a partial 24,000-byte payload and the SHA-256 matched. Those figures describe the fixture, not Mana-TTS or any other corpus.
+
+### Known limits
+
+- Pairwise near-duplicate search is quadratic and is not a large-corpus index.
+- Character counts in the summary are not SentencePiece piece counts.
+- The pipeline has not been run on a real speech corpus, so no corpus duration, speaker count, or corruption rate is known.
+- Download approval is still required before fetching any source listed in `DATASETS.md`.
