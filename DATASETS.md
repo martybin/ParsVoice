@@ -4,6 +4,8 @@ Reviewed on 2026-12-13 from public dataset cards and project pages. No dataset w
 
 Nothing in this file is approved for download yet.
 
+Phase 03 added a local preparation pipeline, documented in `docs/datasets.md`. That work did not download any source below and did not fill the staged hour or token budgets. A future download still needs a named subset, a size limit, and explicit approval.
+
 ## Release policy
 
 - The source repository is currently MIT. That license does not relicense datasets.
