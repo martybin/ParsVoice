@@ -6,8 +6,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | --- | --- | --- |
 | 00 | Project initialization | Approved |
 | 01 | Digital audio processing | Approved |
-| 02 | Persian and English text processing | Implemented, awaiting approval |
-| 03 | Dataset engineering | Not started |
+| 02 | Persian and English text processing | Approved |
+| 03 | Dataset engineering | Implemented, awaiting approval |
 | 04 | Mini TTS | Not started |
 | 05 | Mini Tacotron 2 | Not started |
 | 06 | Mini HiFi-GAN vocoder | Not started |
@@ -55,6 +55,19 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Add a SentencePiece BPE trainer with the Brain special tokens.
 - Record 4096, 8192, and 16384 as planned vocabulary sizes without fitting them on an approved corpus.
 - Document why the three tokenizers differ in `docs/text.md`.
+
+## Phase 03 scope
+
+- Add resumable downloads, JSONL and Parquet reads, and schema inspection.
+- Validate audio, reject corrupt files, and filter duration, clipping, and silence.
+- Resample audio and normalize text with the phase 01 and phase 02 code.
+- Remove exact and near duplicates, including repeated translation pairs.
+- Split deterministically by example, speaker, or conversation, and report leakage.
+- Write manifests and summary counts.
+- Serve speech and text pairs through PyTorch datasets with padded, bucketed batches.
+- Cache log-mel features by audio configuration.
+- Keep non-commercial and ShareAlike licenses out of an unrestricted manifest.
+- Do not download the upstream corpora. Their budgets remain unfilled.
 
 ## Rules that apply to every later phase
 
