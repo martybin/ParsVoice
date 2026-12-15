@@ -7,8 +7,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | 00 | Project initialization | Approved |
 | 01 | Digital audio processing | Approved |
 | 02 | Persian and English text processing | Approved |
-| 03 | Dataset engineering | Implemented, awaiting approval |
-| 04 | Mini TTS | Not started |
+| 03 | Dataset engineering | Approved |
+| 04 | Mini TTS | Implemented, awaiting approval |
 | 05 | Mini Tacotron 2 | Not started |
 | 06 | Mini HiFi-GAN vocoder | Not started |
 | 07 | Persian TTS training | Not started |
@@ -68,6 +68,16 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Cache log-mel features by audio configuration.
 - Keep non-commercial and ShareAlike licenses out of an unrestricted manifest.
 - Do not download the upstream corpora. Their budgets remain unfilled.
+
+## Phase 04 scope
+
+- Implement a small embedding, bidirectional LSTM encoder, Bahdanau attention, and GRU decoder.
+- Train with teacher forcing, a masked mel L1 loss, and a stop-token loss.
+- Generate mel frames autoregressively without ground-truth mels.
+- Invert the log-mel approximately and run Griffin-Lim to write a WAV.
+- Save an attention heatmap.
+- Overfit 32 synthetic text-mel pairs and report the measured losses.
+- Do not download real speech and do not claim pronunciation quality.
 
 ## Rules that apply to every later phase
 
