@@ -1,0 +1,19 @@
+# Educational Mini TTS. These widths are for overfitting checks, not the 10–20M target.
+model:
+  embedding_dim: 64
+  encoder_hidden: 64
+  decoder_hidden: 128
+  attention_dim: 64
+  dropout: 0.0
+training:
+  learning_rate: 0.001
+  stop_loss_weight: 1.0
+  grad_clip: 1.0
+  overfit_examples: 32
+  overfit_steps: 80
+  overfit_batch_size: 8
+inference:
+  max_steps: 40
+  stop_threshold: 0.5
+  griffin_lim_iterations: 16
+audio_config: tts
