@@ -2,7 +2,7 @@
 
 Persian-English conversational speech AI, implemented and trained from scratch with Python and PyTorch.
 
-Version 0.0.1 contains the project skeleton, an environment diagnostic, the audio front end, the text normalizers and tokenizers, and the dataset preparation pipeline. Speech recognition, the language model, and neural speech synthesis are not implemented yet. No upstream speech corpus has been downloaded.
+Version 0.0.1 contains the project skeleton, an environment diagnostic, the audio front end, the text normalizers and tokenizers, the dataset pipeline, and an educational Mini TTS. The Mini TTS has been overfit on synthetic tones only. No upstream speech corpus has been downloaded, and there is no real-speech checkpoint.
 
 ## Status
 
@@ -12,11 +12,12 @@ Version 0.0.1 contains the project skeleton, an environment diagnostic, the audi
 | Waveforms, STFT, log-mel, Griffin-Lim | Implemented in phase 01 |
 | Persian and English normalization, three tokenizers | Implemented in phase 02 |
 | Dataset manifests, splits, and feature cache | Implemented in phase 03 |
-| STT, Brain, and neural TTS models | Not started |
-| Trained weights | None |
+| Educational Mini TTS | Implemented in phase 04, synthetic overfit only |
+| STT, Brain, and Tacotron or HiFi-GAN | Not started |
+| Real-speech checkpoints | None |
 | Datasets downloaded | None |
 
-Measured results belong in [PROGRESS.md](PROGRESS.md). Audio conventions belong in [docs/audio.md](docs/audio.md). Text conventions belong in [docs/text.md](docs/text.md). Dataset preparation belongs in [docs/datasets.md](docs/datasets.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
+Measured results belong in [PROGRESS.md](PROGRESS.md). Audio conventions belong in [docs/audio.md](docs/audio.md). Text conventions belong in [docs/text.md](docs/text.md). Dataset preparation belongs in [docs/datasets.md](docs/datasets.md). The Mini TTS notes are in [docs/mini-tts.md](docs/mini-tts.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
 
 ## Target system
 
