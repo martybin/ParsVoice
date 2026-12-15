@@ -211,7 +211,7 @@ A separate fixture model with `vocab_size=80` and `hard_vocab_limit=False` did f
 
 ## Phase 03 — Dataset engineering
 
-Status: implemented and tested on 2026-12-14. Waiting for approval before phase 04.
+Status: implemented, tested, and approved when phase 04 was started.
 
 No upstream dataset was downloaded. No model was trained. The hour and token budgets in the project plan are still empty.
 
@@ -238,3 +238,41 @@ The preparation test kept two synthetic 0.5 second tones. `summarize` reported `
 - Character counts in the summary are not SentencePiece piece counts.
 - The pipeline has not been run on a real speech corpus, so no corpus duration, speaker count, or corruption rate is known.
 - Download approval is still required before fetching any source listed in `DATASETS.md`.
+
+## Phase 04 — Mini TTS
+
+Status: implemented and tested on 2026-12-15. Waiting for approval before phase 05.
+
+The model was not trained on real speech. The 32 pairs are synthetic sines with Persian grapheme labels.
+
+### Measured overfit
+
+Device: CUDA. Vocabulary size 128. Mel frames for a 0.3 s tone: 26. Mel bins: 80. Trainable parameters: 258,321.
+
+| Quantity | Value |
+| --- | --- |
+| Optimizer steps | 80 |
+| Batch size | 8 |
+| Train loss, first step | 10.881721496582031 |
+| Train loss, last step | 1.60770845413208 |
+| Train-set loss before updates | 10.682796478271484 |
+| Held-out synthetic loss after updates | 2.2015647888183594 |
+| Training time | 1.9100194629999123 s |
+
+The last training loss was about 0.148 of the first. The four held-out items are other sines from the same generator, so their lower loss is not a speech evaluation.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest -p no:warnings --tb=no
+```
+
+Ruff reported `All checks passed!`. Pytest reported `97 passed in 5.28s`.
+
+### Known limits
+
+- No Mana-TTS or other real recording was used.
+- Griffin-Lim from a mel pseudo-inverse is not a neural vocoder.
+- A falling loss on sine targets does not show intelligible Persian speech.
+- Dropout is 0 in this configuration so the memorization check is easier.
