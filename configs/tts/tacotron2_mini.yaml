@@ -1,0 +1,29 @@
+# Compact Tacotron 2. Widths are smaller than Shen et al. 2018.
+# See docs/tacotron2-mini.md for every difference from the paper.
+model:
+  embedding_dim: 256
+  encoder_conv_channels: 256
+  encoder_conv_layers: 3
+  encoder_kernel_size: 5
+  encoder_dropout: 0.5
+  encoder_lstm_hidden: 128
+  attention_dim: 128
+  attention_rnn_dim: 256
+  location_filters: 32
+  location_kernel_size: 31
+  prenet_dim: 128
+  prenet_layers: 2
+  prenet_dropout: 0.5
+  decoder_dim: 256
+  decoder_layers: 2
+  postnet_channels: 256
+  postnet_layers: 5
+  postnet_kernel_size: 5
+training:
+  learning_rate: 0.001
+  gate_loss_weight: 1.0
+  grad_clip: 1.0
+inference:
+  max_decoder_steps: 200
+  gate_threshold: 0.5
+audio_config: tts
