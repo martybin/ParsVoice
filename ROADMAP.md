@@ -8,8 +8,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | 01 | Digital audio processing | Approved |
 | 02 | Persian and English text processing | Approved |
 | 03 | Dataset engineering | Approved |
-| 04 | Mini TTS | Implemented, awaiting approval |
-| 05 | Mini Tacotron 2 | Not started |
+| 04 | Mini TTS | Approved |
+| 05 | Mini Tacotron 2 | Implemented, awaiting approval |
 | 06 | Mini HiFi-GAN vocoder | Not started |
 | 07 | Persian TTS training | Not started |
 | 08 | Mini speech-to-text | Not started |
@@ -78,6 +78,16 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Save an attention heatmap.
 - Overfit 32 synthetic text-mel pairs and report the measured losses.
 - Do not download real speech and do not claim pronunciation quality.
+
+## Phase 05 scope
+
+- Implement Tacotron 2 from scratch: embedding, convolutional encoder, bidirectional LSTM, location-sensitive attention, attention RNN, prenet, decoder RNN, mel and gate projections, and postnet.
+- Use teacher forcing, a stop condition, and a maximum decoder step count.
+- Optimize masked mel, postnet, and gate losses.
+- Keep the widths configurable and smaller than the paper so they fit an 8 GB GPU.
+- Save an attention image from a short training run.
+- Document every difference from Shen et al. 2018.
+- Do not download a speech corpus or start a long training job.
 
 ## Rules that apply to every later phase
 
