@@ -241,7 +241,7 @@ The preparation test kept two synthetic 0.5 second tones. `summarize` reported `
 
 ## Phase 04 — Mini TTS
 
-Status: implemented and tested on 2026-12-15. Waiting for approval before phase 05.
+Status: implemented, tested, and approved when phase 05 was started.
 
 The model was not trained on real speech. The 32 pairs are synthetic sines with Persian grapheme labels.
 
@@ -276,3 +276,40 @@ Ruff reported `All checks passed!`. Pytest reported `97 passed in 5.28s`.
 - Griffin-Lim from a mel pseudo-inverse is not a neural vocoder.
 - A falling loss on sine targets does not show intelligible Persian speech.
 - Dropout is 0 in this configuration so the memorization check is easier.
+
+## Phase 05 — Mini Tacotron 2
+
+Status: implemented and tested on 2026-12-16. Waiting for approval before phase 06.
+
+The network was not trained on real speech. No corpus was downloaded.
+
+### Measured model and smoke training
+
+Device: CUDA. Trainable parameters of the configured compact model: 4,715,777. Encoder output dimension: 256. Synthetic mel shape for a 0.2 s tone: `(18, 80)`.
+
+Four Adam steps, batch size 2, learning rate 0.001, took 0.8835754420001649 seconds. The losses were:
+
+| Step | Loss |
+| --- | --- |
+| 1 | 218.98471069335938 |
+| 2 | 217.63819885253906 |
+| 3 | 214.32032775878906 |
+| 4 | 211.03350830078125 |
+
+This is a finite-loss check on sine targets. It is not a speech result.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest -p no:warnings --tb=no
+```
+
+Ruff reported `All checks passed!`. Pytest reported `101 passed in 5.63s`.
+
+### Known limits
+
+- Widths are smaller than Shen et al. 2018. The list is in `docs/tacotron2-mini.md`.
+- The paper's WaveNet vocoder is not implemented.
+- Prenet dropout remains active at inference, so two generations from the same tokens are not identical when prenet dropout is 0.5.
+- No real-speech checkpoint exists.
