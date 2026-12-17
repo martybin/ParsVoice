@@ -9,8 +9,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | 02 | Persian and English text processing | Approved |
 | 03 | Dataset engineering | Approved |
 | 04 | Mini TTS | Approved |
-| 05 | Mini Tacotron 2 | Implemented, awaiting approval |
-| 06 | Mini HiFi-GAN vocoder | Not started |
+| 05 | Mini Tacotron 2 | Approved |
+| 06 | Mini HiFi-GAN vocoder | Implemented, awaiting approval |
 | 07 | Persian TTS training | Not started |
 | 08 | Mini speech-to-text | Not started |
 | 09 | Mini Conformer | Not started |
@@ -88,6 +88,15 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Save an attention image from a short training run.
 - Document every difference from Shen et al. 2018.
 - Do not download a speech corpus or start a long training job.
+
+## Phase 06 scope
+
+- Implement a HiFi-GAN generator whose upsample product equals the TTS hop of 256.
+- Implement multi-period and multi-scale discriminators.
+- Implement least-squares adversarial, feature-matching, and mel reconstruction losses.
+- Train one step on a ground-truth mel taken from an aligned waveform segment.
+- Export a generated WAV from that generator.
+- Keep the run short and do not train on a downloaded speech corpus.
 
 ## Rules that apply to every later phase
 
