@@ -279,7 +279,7 @@ Ruff reported `All checks passed!`. Pytest reported `97 passed in 5.28s`.
 
 ## Phase 05 — Mini Tacotron 2
 
-Status: implemented and tested on 2026-12-16. Waiting for approval before phase 06.
+Status: implemented, tested, and approved when phase 06 was started.
 
 The network was not trained on real speech. No corpus was downloaded.
 
@@ -313,3 +313,48 @@ Ruff reported `All checks passed!`. Pytest reported `101 passed in 5.63s`.
 - The paper's WaveNet vocoder is not implemented.
 - Prenet dropout remains active at inference, so two generations from the same tokens are not identical when prenet dropout is 0.5.
 - No real-speech checkpoint exists.
+
+## Phase 06 — Mini HiFi-GAN
+
+Status: implemented and tested on 2026-12-17. Waiting for approval before phase 07.
+
+The vocoder was not trained on a speech corpus. The smoke step used a synthetic sine and its own log-mel.
+
+### Measured model and one training step
+
+Device: CUDA. Upsample product 256, equal to the TTS hop. An 8-frame segment had waveform length 2048 and mel shape `(80, 8)`.
+
+| Module | Trainable parameters |
+| --- | --- |
+| Generator | 251,298 |
+| Multi-period discriminator | 265,890 |
+| Multi-scale discriminator | 142,518 |
+
+The discriminators are training-only. One GAN step reported:
+
+| Term | Value |
+| --- | --- |
+| Discriminator loss | 8.090246200561523 |
+| Generator loss | 195.75608825683594 |
+| Adversarial term | 8.031925201416016 |
+| Feature matching | 2.473317861557007 |
+| Mel reconstruction | 4.061722755432129 |
+| Output length | 2048 |
+
+Peak allocated GPU memory was 53,590,528 bytes. Peak reserved GPU memory was 54,525,952 bytes.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest -p no:warnings --tb=no
+```
+
+Ruff reported `All checks passed!`. Pytest reported `106 passed in 6.94s`.
+
+### Known limits
+
+- Channel counts are smaller than HiFi-GAN V1. See `docs/hifigan-mini.md`.
+- One step on a sine does not show speech quality.
+- The extra STFT frame from centered analysis is dropped so the segment stays aligned.
+- Predicted Tacotron mel spectrograms were not used as vocoder input.
