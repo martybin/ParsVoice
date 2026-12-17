@@ -2,7 +2,7 @@
 
 Persian-English conversational speech AI, implemented and trained from scratch with Python and PyTorch.
 
-Version 0.0.1 contains the project skeleton, an environment diagnostic, the audio front end, the text normalizers and tokenizers, the dataset pipeline, an educational Mini TTS, and a compact Tacotron 2. Neither acoustic model has been trained on real speech. No upstream speech corpus has been downloaded.
+Version 0.0.1 contains the project skeleton, an environment diagnostic, the audio front end, the text normalizers and tokenizers, the dataset pipeline, an educational Mini TTS, a compact Tacotron 2, and a compact HiFi-GAN. No acoustic model or vocoder has been trained on real speech. No upstream speech corpus has been downloaded.
 
 ## Status
 
@@ -14,11 +14,12 @@ Version 0.0.1 contains the project skeleton, an environment diagnostic, the audi
 | Dataset manifests, splits, and feature cache | Implemented in phase 03 |
 | Educational Mini TTS | Implemented in phase 04, synthetic overfit only |
 | Compact Tacotron 2 | Implemented in phase 05, not trained on speech |
-| STT, Brain, and HiFi-GAN | Not started |
+| Compact HiFi-GAN | Implemented in phase 06, smoke-tested on synthetic audio |
+| STT and Brain | Not started |
 | Real-speech checkpoints | None |
 | Datasets downloaded | None |
 
-Measured results belong in [PROGRESS.md](PROGRESS.md). Audio conventions belong in [docs/audio.md](docs/audio.md). Text conventions belong in [docs/text.md](docs/text.md). Dataset preparation belongs in [docs/datasets.md](docs/datasets.md). The Mini TTS notes are in [docs/mini-tts.md](docs/mini-tts.md). The Tacotron 2 differences are in [docs/tacotron2-mini.md](docs/tacotron2-mini.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
+Measured results belong in [PROGRESS.md](PROGRESS.md). Audio conventions belong in [docs/audio.md](docs/audio.md). Text conventions belong in [docs/text.md](docs/text.md). Dataset preparation belongs in [docs/datasets.md](docs/datasets.md). The Mini TTS notes are in [docs/mini-tts.md](docs/mini-tts.md). The Tacotron 2 differences are in [docs/tacotron2-mini.md](docs/tacotron2-mini.md). The HiFi-GAN notes are in [docs/hifigan-mini.md](docs/hifigan-mini.md). Planned phases are listed in [ROADMAP.md](ROADMAP.md). Dataset sources and license limits are listed in [DATASETS.md](DATASETS.md).
 
 ## Target system
 
