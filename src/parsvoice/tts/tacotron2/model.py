@@ -57,6 +57,8 @@ class Tacotron2MiniConfig:
     postnet_kernel_size: int = 5
     learning_rate: float = 1e-3
     gate_loss_weight: float = 1.0
+    guided_attention_weight: float = 1.0
+    guided_attention_sigma: float = 0.2
     grad_clip: float = 1.0
     max_decoder_steps: int = 1200
     gate_threshold: float = 0.5
@@ -70,6 +72,8 @@ class Tacotron2MiniConfig:
             raise ValueError("The location kernel must be odd.")
         if self.prenet_layers < 1:
             raise ValueError("The prenet needs at least one layer.")
+        if self.guided_attention_weight < 0 or self.guided_attention_sigma <= 0:
+            raise ValueError("Guided attention weight must be >= 0 and sigma must be positive.")
 
     @property
     def encoder_dim(self) -> int:
@@ -106,6 +110,8 @@ def load_tacotron2_mini_config(path: str | Path | None = None) -> Tacotron2MiniC
         postnet_kernel_size=int(model.get("postnet_kernel_size", 5)),
         learning_rate=float(training.get("learning_rate", 1e-3)),
         gate_loss_weight=float(training.get("gate_loss_weight", 1.0)),
+        guided_attention_weight=float(training.get("guided_attention_weight", 1.0)),
+        guided_attention_sigma=float(training.get("guided_attention_sigma", 0.2)),
         grad_clip=float(training.get("grad_clip", 1.0)),
         max_decoder_steps=int(inference.get("max_decoder_steps", 1200)),
         gate_threshold=float(inference.get("gate_threshold", 0.5)),
