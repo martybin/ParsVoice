@@ -17,7 +17,7 @@ token ids
   -> postnet residual added to the whole mel sequence
 ```
 
-Teacher forcing feeds ground-truth frame `t - 1`. Generation feeds the pre-postnet prediction and stops when the gate probability exceeds 0.5, or at `max_decoder_steps` (200 in the config). The postnet sees the finished sequence because its convolutions are not causal.
+Teacher forcing feeds ground-truth frame `t - 1`. Generation feeds the pre-postnet prediction and stops when the gate probability exceeds 0.5, or at `max_decoder_steps` (1200 in the config). The postnet sees the finished sequence because its convolutions are not causal.
 
 Location-sensitive attention convolves the cumulative sum of earlier alignment weights. The score is
 

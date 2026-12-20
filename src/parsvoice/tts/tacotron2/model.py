@@ -58,7 +58,7 @@ class Tacotron2MiniConfig:
     learning_rate: float = 1e-3
     gate_loss_weight: float = 1.0
     grad_clip: float = 1.0
-    max_decoder_steps: int = 200
+    max_decoder_steps: int = 1200
     gate_threshold: float = 0.5
 
     def __post_init__(self) -> None:
@@ -107,7 +107,7 @@ def load_tacotron2_mini_config(path: str | Path | None = None) -> Tacotron2MiniC
         learning_rate=float(training.get("learning_rate", 1e-3)),
         gate_loss_weight=float(training.get("gate_loss_weight", 1.0)),
         grad_clip=float(training.get("grad_clip", 1.0)),
-        max_decoder_steps=int(inference.get("max_decoder_steps", 200)),
+        max_decoder_steps=int(inference.get("max_decoder_steps", 1200)),
         gate_threshold=float(inference.get("gate_threshold", 0.5)),
     )
 

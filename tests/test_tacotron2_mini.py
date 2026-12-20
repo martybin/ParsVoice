@@ -65,7 +65,7 @@ def test_yaml_keeps_the_paper_structure_at_a_smaller_width() -> None:
     assert config.encoder_conv_channels < 512
     assert config.attention_rnn_dim < 1024
     assert config.decoder_dim < 1024
-    assert config.max_decoder_steps == 200
+    assert config.max_decoder_steps == 1200
 
 
 def test_prenet_dropout_stays_on_during_eval() -> None:

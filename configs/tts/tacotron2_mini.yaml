@@ -24,6 +24,7 @@ training:
   gate_loss_weight: 1.0
   grad_clip: 1.0
 inference:
-  max_decoder_steps: 200
+  # 12 s at 22050 Hz and hop 256 is about 1034 frames. 1200 leaves a margin.
+  max_decoder_steps: 1200
   gate_threshold: 0.5
 audio_config: tts
