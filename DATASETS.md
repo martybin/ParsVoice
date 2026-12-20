@@ -1,10 +1,10 @@
 # Datasets
 
-Reviewed on 2026-12-13 from public dataset cards and project pages. No dataset was downloaded. Sizes, durations, and row counts below are upstream claims, not measurements made in this repository. This file is a development record, not legal advice. Re-read the upstream license at the pinned revision before any download or training run.
+Reviewed on 2026-12-13 from public dataset cards and project pages. This file is a development record, not legal advice. Re-read the upstream license at the pinned revision before any download or training run.
 
-Nothing in this file is approved for download yet.
+On 2026-12-20 the maintainer approved a small Mana-TTS download for the first TTS experiments. Other sources below are still not downloaded.
 
-Phase 03 added a local preparation pipeline, documented in `docs/datasets.md`. That work did not download any source below and did not fill the staged hour or token budgets. A future download still needs a named subset, a size limit, and explicit approval.
+Phase 03 added a local preparation pipeline, documented in `docs/datasets.md`. That work did not download any source below and did not fill the staged hour or token budgets.
 
 ## Release policy
 
@@ -30,6 +30,21 @@ Phase 03 added a local preparation pipeline, documented in `docs/datasets.md`. T
 | Limits | The maintainers prohibit voice impersonation, identity theft, and fraud. The card viewer is not a full-corpus audit. Match quality includes `HIGH` and `MIDDLE`; training filters are still undecided. |
 
 CC0 waives copyright in the dedicated work to the extent the law allows. It does not waive privacy, publicity, or other non-copyright restrictions.
+
+#### Local Mana-TTS files measured on 2026-12-20
+
+The pinned revision is `698f7f7bfe7a8fc665e9c4c0ca9eea7e0d49f64f`. The card license field on that revision is still `cc0-1.0`. Raw files live under `datasets/raw/mana-tts/` and are not committed.
+
+The official parquet part `dataset_part_001.parquet` could not be saved. `huggingface.co` returned HTTP 429 for resolve requests from this machine. Two reachable sources were saved instead.
+
+| Local source | Measured contents |
+| --- | --- |
+| GitHub `sample_data` | 50 WAV files, 44.1 kHz mono PCM_16, 238.066462585034 seconds. `data.zip` SHA-256 `1c3bedc0c65fd20d0d1c885293beba2d7ab5dcd4281e50d6e81698fa7f0a6c7b`. |
+| Datasets-server rows at the pinned revision | 1,357 clips, 44.1 kHz mono PCM_16, 6,536.957641723369 seconds. The viewer reported `partial: true` and 3,306 rows. |
+
+The datasets-server subset contains 778 `HIGH` clips totaling 3,604.5805442176893 seconds, 542 `MIDDLE` clips totaling 2,797.8774376417223 seconds, and 37 `REJECT` clips totaling 134.49965986394554 seconds. One `REJECT` row, `264-47.wav`, has upstream duration `0.0` while the saved WAV is 2.317981859410431 seconds. These figures describe the local subset, not the full corpus.
+
+The first TTS training budget remains 30–60 minutes. The `HIGH` portion of this subset is the candidate training pool. No model has been trained on it yet.
 
 ### Persian STT — Neyshekar
 
