@@ -10,8 +10,8 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 | 03 | Dataset engineering | Approved |
 | 04 | Mini TTS | Approved |
 | 05 | Mini Tacotron 2 | Approved |
-| 06 | Mini HiFi-GAN vocoder | Implemented, awaiting approval |
-| 07 | Persian TTS training | Not started |
+| 06 | Mini HiFi-GAN vocoder | Approved |
+| 07 | Persian TTS training | Implemented, not trained |
 | 08 | Mini speech-to-text | Not started |
 | 09 | Mini Conformer | Not started |
 | 10 | Bilingual STT training | Not started |
@@ -97,6 +97,15 @@ ParsVoice is built one phase at a time. A phase is not started until the previou
 - Train one step on a ground-truth mel taken from an aligned waveform segment.
 - Export a generated WAV from that generator.
 - Keep the run short and do not train on a downloaded speech corpus.
+
+## Phase 07 scope
+
+- Prepare the local Mana-TTS sample and `HIGH` subset at 22.05 kHz.
+- Train Mini HiFi-GAN on ground-truth mel segments.
+- Train Mini Tacotron 2 on text-mel pairs.
+- Keep the two training runs independent until synthesis.
+- Provide CLI commands so the maintainer can run the jobs locally.
+- Do not claim intelligible speech before a finished run and a listening check.
 
 ## Rules that apply to every later phase
 
