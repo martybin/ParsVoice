@@ -8,7 +8,7 @@ from parsvoice.audio.config import load_named_audio_config
 from parsvoice.audio.waveform import load_wav, save_wav
 from parsvoice.tokenizers.tts import PAD, build_tts_tokenizer
 from parsvoice.tts.mini.synthetic import build_synthetic_pairs
-from parsvoice.tts.tacotron2.loss import tacotron2_loss
+from parsvoice.tts.tacotron2.loss import guided_attention_loss, tacotron2_loss
 from parsvoice.tts.tacotron2.model import (
     Prenet,
     Tacotron2Mini,
@@ -66,6 +66,8 @@ def test_yaml_keeps_the_paper_structure_at_a_smaller_width() -> None:
     assert config.attention_rnn_dim < 1024
     assert config.decoder_dim < 1024
     assert config.max_decoder_steps == 1200
+    assert config.guided_attention_weight == 1.0
+    assert config.guided_attention_sigma == 0.2
 
 
 def test_prenet_dropout_stays_on_during_eval() -> None:
@@ -143,3 +145,17 @@ def test_short_training_saves_alignment_and_a_waveform(tmp_path) -> None:
     assert rate == 22050
     assert loaded.shape[0] > 50
     assert float(abs(loaded).max()) > 0
+
+
+def test_guided_attention_prefers_a_diagonal_alignment() -> None:
+    mel_lengths = torch.tensor([4])
+    token_lengths = torch.tensor([4])
+    diagonal = torch.eye(4).unsqueeze(0)
+    reverse = torch.flip(diagonal, dims=[-1])
+    diagonal_loss = guided_attention_loss(diagonal, mel_lengths, token_lengths)
+    reverse_loss = guided_attention_loss(reverse, mel_lengths, token_lengths)
+    assert float(diagonal_loss) < float(reverse_loss)
+    padded = torch.zeros(1, 6, 6)
+    padded[0, :4, :4] = torch.eye(4)
+    padded_loss = guided_attention_loss(padded, mel_lengths, token_lengths)
+    assert torch.allclose(diagonal_loss, padded_loss)
