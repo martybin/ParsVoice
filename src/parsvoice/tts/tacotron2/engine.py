@@ -168,6 +168,10 @@ def train_tacotron2(
             gate_logits,
             mel_lengths,
             gate_weight=config.gate_loss_weight,
+            alignment=alignment,
+            token_lengths=token_lengths,
+            guided_weight=config.guided_attention_weight,
+            guided_sigma=config.guided_attention_sigma,
         )
         loss.backward()
         if config.grad_clip > 0:
@@ -242,6 +246,10 @@ def evaluate_tacotron2(
                 gate_logits,
                 mel_lengths,
                 gate_weight=config.gate_loss_weight,
+                alignment=_alignment,
+                token_lengths=token_lengths,
+                guided_weight=config.guided_attention_weight,
+                guided_sigma=config.guided_attention_sigma,
             )
             total += float(loss.detach().cpu())
             count += 1
