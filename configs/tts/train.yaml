@@ -1,0 +1,13 @@
+# First real-speech TTS training defaults for an 8 GB GPU.
+# These are starting values, not a claim that this many steps is enough.
+hifigan:
+  batch_size: 8
+  segment_frames: 32
+  log_every: 50
+  save_every: 500
+tacotron2:
+  batch_size: 8
+  bucket_width: 40
+  log_every: 20
+  save_every: 200
+audio_config: tts
