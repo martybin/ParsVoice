@@ -316,7 +316,7 @@ Ruff reported `All checks passed!`. Pytest reported `101 passed in 5.63s`.
 
 ## Phase 06 — Mini HiFi-GAN
 
-Status: implemented and tested on 2026-12-17. Waiting for approval before phase 07.
+Status: implemented, tested, and approved when phase 07 was started.
 
 The vocoder was not trained on a speech corpus. The smoke step used a synthetic sine and its own log-mel.
 
@@ -358,3 +358,41 @@ Ruff reported `All checks passed!`. Pytest reported `106 passed in 6.94s`.
 - One step on a sine does not show speech quality.
 - The extra STFT frame from centered analysis is dropped so the segment stays aligned.
 - Predicted Tacotron mel spectrograms were not used as vocoder input.
+
+## Phase 07 — Persian TTS training
+
+Status: code implemented and tested on 2026-12-20. The models were not trained on speech in this step. The maintainer will run the training commands.
+
+### Prepared manifests
+
+Commands:
+
+```bash
+.venv/bin/python -m parsvoice prepare-tts --subset sample
+.venv/bin/python -m parsvoice prepare-tts --subset high
+```
+
+| Subset | Kept clips | Duration seconds | Train / validation / test | Rejected |
+| --- | --- | --- | --- | --- |
+| GitHub `HIGH` sample | 36 | 161.62099773242628 | 27 / 5 / 4 | 0 |
+| Datasets-server `HIGH` | 778 | 3604.589841269842 | 635 / 63 / 80 | 0 |
+
+Both manifests are 22.05 kHz, CC0, and single-speaker. Duplicate removal dropped 0 rows. These figures describe the prepared local files.
+
+### Tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest -p no:warnings --tb=no
+```
+
+Ruff reported `All checks passed!`. Pytest reported `111 passed in 7.80s`.
+
+The new tests prepare a three-clip fixture, run two HiFi-GAN steps and two Tacotron 2 steps, and write a Griffin-Lim WAV from untrained weights. That is a command check, not a speech result.
+
+### Known limits
+
+- Official Mana-TTS parquet was not used. The prepared `HIGH` pool comes from the datasets-server subset.
+- No real-speech checkpoint exists yet.
+- A falling training loss will not be treated as pronunciation quality.
+- Listening evaluation has not been run.
