@@ -195,7 +195,10 @@ def _split_rows(manifest_path: str | Path, split: str) -> list[dict[str, object]
     rows, errors = read_manifest(manifest_path)
     if errors:
         raise ValueError(f"Manifest has corrupt lines: {errors}")
-    chosen = [row for row in rows if str(row.get("split", "train")) == split]
+    if split == "all":
+        chosen = rows
+    else:
+        chosen = [row for row in rows if str(row.get("split", "train")) == split]
     if not chosen:
         raise ValueError(f"No rows with split={split} in {manifest_path}")
     return chosen
