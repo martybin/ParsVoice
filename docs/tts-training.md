@@ -23,7 +23,7 @@ Mana-TTS is single-speaker, so the split key is the example id, not the speaker 
 4. Train Tacotron 2 on text-mel pairs.
 5. Synthesize held-out text and listen. Do not treat a falling loss as pronunciation quality.
 
-HiFi-GAN sees ground-truth mels. Tacotron 2 predicts mels. The two runs stay independent until synthesis.
+HiFi-GAN sees ground-truth mels. Tacotron 2 predicts mels. The two runs stay independent until synthesis. Tacotron training includes guided attention so the alignment is encouraged to follow the text from left to right. Start a new output directory after that change; do not resume the earlier unguided sample checkpoints.
 
 ## Commands
 
@@ -41,8 +41,8 @@ python -m parsvoice train-hifigan \
 
 python -m parsvoice train-tacotron2 \
   --manifest datasets/processed/tts/sample/manifest.jsonl \
-  --output checkpoints/tacotron2-sample \
-  --steps 200 \
+  --output checkpoints/tacotron2-sample-guided \
+  --steps 4000 \
   --split all
 
 python -m parsvoice train-hifigan \

@@ -27,7 +27,14 @@ e_i = v tanh(W_h h_i + W_s s_t + W_f f_i)
 
 `f` is that location feature. Encoder positions past the token length are masked.
 
-The loss is masked mean squared error before the postnet, the same error after the postnet, and masked binary cross-entropy on the gate. The gate target is 1 only on the last valid frame.
+The loss is masked mean squared error before the postnet, the same error after the postnet, and masked binary cross-entropy on the gate. The gate target is 1 only on the last valid frame. Training also adds a guided-attention penalty so alignment mass away from the diagonal is costly:
+
+```text
+W_tn = 1 - exp( -(t/T - n/N)^2 / (2 sigma^2) )
+L_guided = mean(A_tn * W_tn)
+```
+
+The configured weight is 1.0 and `sigma` is 0.2.
 
 The prenet applies dropout even in evaluation. Encoder dropout follows the normal train/eval switch.
 
@@ -48,7 +55,7 @@ The prenet applies dropout even in evaluation. Encoder dropout follows the norma
 | Vocoder | modified WaveNet | not included |
 | Text | English characters in the paper's setup | this repository's grapheme tokenizer |
 
-The paper does not use zoneout. Zoneout belonged to Tacotron 1 and is not implemented here. No guided-attention penalty is added.
+The paper does not use zoneout. Zoneout belonged to Tacotron 1 and is not implemented here. Guided attention is a training aid added after the first sample run failed to produce a diagonal alignment. It is not part of Shen et al. 2018.
 
 A counted build of this configuration had 4,715,777 trainable parameters. That is a compact model for an 8 GB GPU, not the full paper system.
 
