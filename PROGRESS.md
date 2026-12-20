@@ -390,9 +390,23 @@ Ruff reported `All checks passed!`. Pytest reported `111 passed in 7.80s`.
 
 The new tests prepare a three-clip fixture, run two HiFi-GAN steps and two Tacotron 2 steps, and write a Griffin-Lim WAV from untrained weights. That is a command check, not a speech result.
 
+### Sample overfit observation
+
+The maintainer trained the unguided sample Tacotron run through step 14200. Teacher-forced loss fell, but generation on the 36 training clips still hit the 1200-frame cap on 10 to 14 clips, and the alignment was not diagonal. Guided attention was then added. That change has been tested, not yet retrained.
+
+### Guided-attention tests
+
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/python -m pytest -p no:warnings --tb=no
+```
+
+Ruff reported `All checks passed!`. Pytest reported `112 passed in 10.29s`.
+
 ### Known limits
 
 - Official Mana-TTS parquet was not used. The prepared `HIGH` pool comes from the datasets-server subset.
 - No real-speech checkpoint exists yet.
 - A falling training loss will not be treated as pronunciation quality.
 - Listening evaluation has not been run.
+- The guided-attention sample run has not been started.
